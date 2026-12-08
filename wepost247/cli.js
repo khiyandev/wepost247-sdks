@@ -7,7 +7,7 @@
 // errors go to stderr with exit code 1 (2 for wrong usage).
 
 const { parseArgs } = require('node:util');
-const { Multipost, MultipostError } = require('./index.js');
+const { WePost247, WePost247Error } = require('./index.js');
 
 const HELP = `WePost247 command line: post to every social network from one place.
 
@@ -89,7 +89,7 @@ async function main(argv) {
   });
   const apiKey = process.env.WEPOST247_API_KEY || process.env.MULTIPOST_API_KEY;
   if (!apiKey) usage('Set WEPOST247_API_KEY to your API key (dashboard: Settings -> API keys).');
-  const wp = new Multipost({ apiKey, baseUrl: process.env.WEPOST247_BASE_URL || process.env.MULTIPOST_BASE_URL || undefined });
+  const wp = new WePost247({ apiKey, baseUrl: process.env.WEPOST247_BASE_URL || process.env.MULTIPOST_BASE_URL || undefined });
 
   let out;
   switch (cmd) {
@@ -102,7 +102,7 @@ async function main(argv) {
       try {
         out = await wp.status({ requestId: id });
       } catch (err) {
-        if (!(err instanceof MultipostError) || err.status !== 404) throw err;
+        if (!(err instanceof WePost247Error) || err.status !== 404) throw err;
         out = await wp.status({ jobId: id });
       }
       break;
@@ -139,7 +139,7 @@ async function main(argv) {
 
 if (require.main === module) {
   main(process.argv.slice(2)).catch((err) => {
-    if (err instanceof MultipostError) process.stderr.write(`Error: ${err.code} (HTTP ${err.status})\n`);
+    if (err instanceof WePost247Error) process.stderr.write(`Error: ${err.code} (HTTP ${err.status})\n`);
     else process.stderr.write(`Error: ${err.message}\n`);
     process.exit(1);
   });

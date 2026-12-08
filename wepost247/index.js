@@ -536,6 +536,7 @@ class Multipost {
 // Platforms the API posts to (same names as the API's `platform` field).
 const PLATFORMS = Object.freeze(['bluesky', 'mastodon', 'telegram', 'discord', 'devto', 'hashnode', 'wordpress', 'youtube', 'linkedin', 'facebook', 'instagram', 'pinterest', 'slack', 'lemmy', 'listmonk', 'whop', 'nostr', 'threads']);
 
+// WePost247 / WePost247Error are the public names (0.1.1); Multipost / MultipostError stay for older code.
 module.exports = {
-  Multipost, MultipostError, DEFAULT_BASE_URL, PLATFORMS,
+  WePost247: Multipost, WePost247Error: MultipostError, Multipost, MultipostError, DEFAULT_BASE_URL, PLATFORMS,
 };

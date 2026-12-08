@@ -1,6 +1,4 @@
-'use strict';
-
-// Hand-written types for the multipost JavaScript SDK (no build step).
+// Hand-written types for the WePost247 JavaScript SDK (no build step).
 
 /** Platforms the API posts to. */
 export type Platform =
@@ -242,3 +240,7 @@ export interface BulkPost {
 }
 
 export const DEFAULT_BASE_URL: string;
+
+/** Public names since 0.1.1 (same classes as Multipost / MultipostError). */
+export { Multipost as WePost247, MultipostError as WePost247Error };
+export type WePost247Options = MultipostOptions;

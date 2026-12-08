@@ -678,6 +678,6 @@ class Multipost:
 
 
 # Public names of the wepost247 package (the source file is multipost.py).
-__version__ = "0.1.0"
+__version__ = "0.1.1"
 WePost247 = Multipost
 WePost247Error = MultipostError

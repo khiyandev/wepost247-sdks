@@ -7,6 +7,7 @@ LinkedIn, Threads, Pinterest, Bluesky, Mastodon, Telegram, Discord, Slack, WordP
 - Every API endpoint: profiles, connecting accounts, posting text, photos, video and documents, scheduling, the queue,
   drafts, webhooks, editing and unpublishing posts, white-label connect links.
 - TypeScript types included.
+- GitHub Action: [`khiyandev/wepost247-action`](https://github.com/khiyandev/wepost247-action).
 
 ## Install
 
@@ -19,7 +20,7 @@ npm install wepost247
 Get an API key in the dashboard (Settings → API keys).
 
 ```js
-const { Multipost: WePost247 } = require('wepost247');
+const { WePost247, WePost247Error } = require('wepost247');
 
 const wp = new WePost247({ apiKey: process.env.WEPOST247_API_KEY });
 
@@ -45,7 +46,7 @@ await wp.uploadPhotos({
 await wp.uploadText({ user: 'my-brand', platforms: ['threads'], text: 'Tip of the day', addToQueue: true });
 ```
 
-Errors throw `MultipostError` with `status` and `code` (for example `plan_limit_uploads` or `profile_not_found`);
+Errors throw `WePost247Error` with `status` and `code` (for example `plan_limit_uploads` or `profile_not_found`);
 the codes are listed at [wepost247.com/docs/errors](https://wepost247.com/docs/errors). Pass `idempotencyKey`
 to retry a post safely.
 

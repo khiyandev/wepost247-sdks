@@ -8,7 +8,7 @@ WordPress and more with one API call.
 |---|---|---|
 | [`wepost247`](wepost247) | Node.js SDK + `wepost247` command line | `npm install wepost247` |
 | [`wepost247-mcp`](wepost247-mcp) | Local MCP server for AI assistants | `npx -y @wepost247/mcp` |
-| [`n8n-nodes-wepost247`](n8n-nodes-wepost247) | n8n community node | n8n → Settings → Community nodes → `n8n-nodes-wepost247` |
+| [`n8n-nodes-wepost247`](n8n-nodes-wepost247) | n8n community node | n8n → Settings → Community nodes → `@wepost247/n8n-nodes-wepost247` |
 | [`python`](python) | Python SDK | `pip install wepost247` |
 
 AI assistants can also use the hosted MCP server `https://wepost247.com/mcp` with sign-in, no install.

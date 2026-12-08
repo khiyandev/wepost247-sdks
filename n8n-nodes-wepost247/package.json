@@ -1,5 +1,5 @@
 {
-  "name": "n8n-nodes-wepost247",
+  "name": "@wepost247/n8n-nodes-wepost247",
   "version": "0.1.0",
   "license": "MIT",
   "author": "Khiyan Dev Private Limited <support@wepost247.com>",
@@ -47,5 +47,8 @@
   },
   "engines": {
     "node": ">=18.17"
+  },
+  "publishConfig": {
+    "access": "public"
   }
 }

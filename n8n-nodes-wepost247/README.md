@@ -1,11 +1,11 @@
-# n8n-nodes-wepost247
+# @wepost247/n8n-nodes-wepost247
 
 [n8n](https://n8n.io) community node for [WePost247](https://wepost247.com): post to Instagram, Facebook, YouTube,
 LinkedIn, Threads, Pinterest, Bluesky, Mastodon, Telegram, Discord, Slack, WordPress and more from a workflow.
 
 ## Install
 
-In n8n: Settings → Community Nodes → Install → `n8n-nodes-wepost247`.
+In n8n: Settings → Community Nodes → Install → `@wepost247/n8n-nodes-wepost247`.
 
 ## Credentials
 

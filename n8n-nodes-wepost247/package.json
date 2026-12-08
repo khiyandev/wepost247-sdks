@@ -1,0 +1,51 @@
+{
+  "name": "n8n-nodes-wepost247",
+  "version": "0.1.0",
+  "license": "MIT",
+  "author": "Khiyan Dev Private Limited <support@wepost247.com>",
+  "homepage": "https://wepost247.com/docs/",
+  "bugs": {
+    "email": "support@wepost247.com"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/khiyandev/wepost247-sdks.git"
+  },
+  "description": "n8n community node for WePost247: post, schedule and queue social media posts",
+  "keywords": [
+    "n8n-community-node-package",
+    "n8n",
+    "wepost247",
+    "social-media",
+    "instagram",
+    "linkedin",
+    "youtube",
+    "bluesky"
+  ],
+  "main": "dist/nodes/WePost247/WePost247.node.js",
+  "files": [
+    "dist",
+    "README.md",
+    "LICENSE"
+  ],
+  "n8n": {
+    "n8nNodesApiVersion": 1,
+    "credentials": [
+      "dist/credentials/WePost247Api.credentials.js"
+    ],
+    "nodes": [
+      "dist/nodes/WePost247/WePost247.node.js"
+    ]
+  },
+  "peerDependencies": {
+    "n8n-workflow": "*"
+  },
+  "peerDependenciesMeta": {
+    "n8n-workflow": {
+      "optional": true
+    }
+  },
+  "engines": {
+    "node": ">=18.17"
+  }
+}

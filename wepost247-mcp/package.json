@@ -1,0 +1,42 @@
+{
+  "name": "@wepost247/mcp",
+  "version": "0.1.0",
+  "license": "MIT",
+  "author": "Khiyan Dev Private Limited <support@wepost247.com>",
+  "homepage": "https://wepost247.com/docs/",
+  "bugs": {
+    "email": "support@wepost247.com"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/khiyandev/wepost247-sdks.git"
+  },
+  "description": "Local MCP server for WePost247: let AI assistants post and schedule to every social network",
+  "keywords": [
+    "wepost247",
+    "mcp",
+    "model-context-protocol",
+    "claude",
+    "cursor",
+    "social-media",
+    "ai-agent"
+  ],
+  "main": "server.js",
+  "bin": {
+    "wepost247-mcp": "server.js"
+  },
+  "files": [
+    "server.js",
+    "README.md",
+    "LICENSE"
+  ],
+  "dependencies": {
+    "wepost247": "^0.1.0"
+  },
+  "engines": {
+    "node": ">=18.17"
+  },
+  "publishConfig": {
+    "access": "public"
+  }
+}

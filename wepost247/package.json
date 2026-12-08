@@ -1,0 +1,51 @@
+{
+  "name": "wepost247",
+  "version": "0.1.0",
+  "license": "MIT",
+  "author": "Khiyan Dev Private Limited <support@wepost247.com>",
+  "homepage": "https://wepost247.com/docs/",
+  "bugs": {
+    "email": "support@wepost247.com"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/khiyandev/wepost247-sdks.git"
+  },
+  "description": "Official Node.js SDK and CLI for WePost247: post to every social network with one API call",
+  "keywords": [
+    "wepost247",
+    "social-media",
+    "social-media-api",
+    "instagram",
+    "linkedin",
+    "youtube",
+    "bluesky",
+    "mastodon",
+    "threads",
+    "scheduler",
+    "cli"
+  ],
+  "main": "index.js",
+  "types": "index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./index.d.ts",
+      "require": "./index.js",
+      "default": "./index.js"
+    },
+    "./package.json": "./package.json"
+  },
+  "bin": {
+    "wepost247": "cli.js"
+  },
+  "files": [
+    "index.js",
+    "index.d.ts",
+    "cli.js",
+    "README.md",
+    "LICENSE"
+  ],
+  "engines": {
+    "node": ">=18.17"
+  }
+}

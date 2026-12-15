@@ -19,7 +19,8 @@ export type Platform =
   | 'listmonk'
   | 'whop'
   | 'nostr'
-  | 'threads';
+  | 'threads'
+  | 'x';
 export const PLATFORMS: readonly Platform[];
 
 export interface MultipostOptions {
@@ -42,7 +43,7 @@ export interface UploadOptions {
   overrides?: Record<string, string>;
   /** Per-platform descriptions: { youtube: '...' } -> `youtube_description`. */
   descriptions?: Record<string, string>;
-  /** Comment posted right after publishing (LinkedIn, Bluesky). */
+  /** Comment posted right after publishing (LinkedIn, Bluesky, X). */
   firstComment?: string;
   /** Your own reference (<= 255 chars): filterable in history, echoed in webhooks. */
   externalId?: string;
@@ -204,6 +205,12 @@ export class Multipost {
   setPreferences(prefs: Preferences): Promise<any>;
   cancelScheduled(jobId: string): Promise<any>;
   history(options?: HistoryOptions): Promise<any>;
+  /** Latest numbers of one post per platform (post analytics). */
+  postAnalytics(requestId: string, options?: { platform?: string }): Promise<any>;
+  /** Read a post's numbers again now (once per 15 min per post; daily cap per plan). */
+  refreshPostAnalytics(requestId: string, options?: { platform?: string }): Promise<any>;
+  /** Totals of posts published with WePost247 in the last 7 or 28 days. */
+  profileAnalytics(profile: string, options?: { days?: 7 | 28; platforms?: string | string[] }): Promise<any>;
   getWebhook(): Promise<any>;
   retryPost(options: StatusOptions): Promise<any>;
   unpublishPost(options: UnpublishOptions): Promise<any>;

@@ -38,6 +38,7 @@ PLATFORMS = (
     "whop",
     "nostr",
     "threads",
+    "x",
 )
 
 _IMAGE_MIME_BY_EXT = {
@@ -539,6 +540,29 @@ class Multipost:
                                     "job_id": job_id,
                                     "start": start, "end": end})
 
+    # GET /api/uploadposts/post-analytics/{request_id} (latest numbers of one post)
+    def post_analytics(self, request_id, platform=None):
+        if not request_id:
+            raise ValueError("request_id is required")
+        return self._request("/api/uploadposts/post-analytics/" + urllib.parse.quote(str(request_id), safe=""),
+                             query={"platform": platform})
+
+    # POST /api/uploadposts/post-analytics/{request_id}/refresh (daily cap per plan)
+    def refresh_post_analytics(self, request_id, platform=None):
+        if not request_id:
+            raise ValueError("request_id is required")
+        return self._request("/api/uploadposts/post-analytics/" + urllib.parse.quote(str(request_id), safe="") + "/refresh",
+                             method="POST", json_body={"platform": platform} if platform else {})
+
+    # GET /api/analytics/{profile} (totals of posts published with WePost247; days 7 or 28)
+    def profile_analytics(self, profile, days=None, platforms=None):
+        if not profile:
+            raise ValueError("profile is required")
+        if isinstance(platforms, (list, tuple)):
+            platforms = ",".join(platforms)
+        return self._request("/api/analytics/" + urllib.parse.quote(str(profile), safe=""),
+                             query={"days": days, "platforms": platforms})
+
     # GET /api/uploadposts/webhook
     def get_webhook(self):
         return self._request("/api/uploadposts/webhook")
@@ -678,6 +702,6 @@ class Multipost:
 
 
 # Public names of the wepost247 package (the source file is multipost.py).
-__version__ = "0.1.1"
+__version__ = "0.2.0"
 WePost247 = Multipost
 WePost247Error = MultipostError

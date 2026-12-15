@@ -76,7 +76,7 @@ const PLATFORM_ITEMS = { type: 'string', enum: [...PLATFORMS] };
 
 // Fields every post tool accepts on top of its own.
 const POST_EXTRAS = {
-  first_comment: { type: 'string', description: 'Optional comment posted right after publishing (LinkedIn, Bluesky).' },
+  first_comment: { type: 'string', description: 'Optional comment posted right after publishing (LinkedIn, Bluesky, X).' },
   external_id: { type: 'string', description: 'Optional own reference (<= 255 chars), filterable in history and sent in webhooks.' },
   options: {
     type: 'object',
@@ -374,6 +374,40 @@ const TOOL_DEFS = [
       start: a.start,
       end: a.end,
     }),
+  },
+  {
+    name: 'get_post_analytics',
+    description: 'Latest numbers of one published post per platform (likes, reposts, replies, views where the platform '
+      + 'reports them). Read 1 h, 1 day, 7 days and 28 days after publishing. Set refresh to read again now (counts '
+      + 'against a daily cap). A missing number means the platform does not report it.',
+    inputSchema: {
+      type: 'object',
+      properties: {
+        request_id: { type: 'string', description: 'request_id or job_id of the post.' },
+        platform: { type: 'string', description: 'Only this platform.' },
+        refresh: { type: 'boolean', description: 'Read again now (at most once per 15 minutes per post).' },
+      },
+      required: ['request_id'],
+      additionalProperties: false,
+    },
+    run: (client, a) => (a.refresh
+      ? client.refreshPostAnalytics(a.request_id, { platform: a.platform })
+      : client.postAnalytics(a.request_id, { platform: a.platform })),
+  },
+  {
+    name: 'get_profile_analytics',
+    description: 'Totals for one profile over the last 7 or 28 days: the sum of the latest numbers of posts '
+      + 'published with WePost247 (not follower or account statistics).',
+    inputSchema: {
+      type: 'object',
+      properties: {
+        profile: { type: 'string', description: 'Profile username.' },
+        days: { type: 'number', description: '7 or 28 (default 28).' },
+      },
+      required: ['profile'],
+      additionalProperties: false,
+    },
+    run: (client, a) => client.profileAnalytics(a.profile, { days: a.days }),
   },
   {
     name: 'edit_scheduled_post',

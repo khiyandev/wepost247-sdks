@@ -375,6 +375,28 @@ class Multipost {
     });
   }
 
+  // GET /api/uploadposts/post-analytics/{request_id} (latest numbers of one post)
+  postAnalytics(requestId, { platform } = {}) {
+    if (!requestId) throw new Error('requestId is required');
+    return this._request(`/api/uploadposts/post-analytics/${encodeURIComponent(requestId)}`, { query: { platform } });
+  }
+
+  // POST /api/uploadposts/post-analytics/{request_id}/refresh (read again now; daily cap per plan)
+  refreshPostAnalytics(requestId, { platform } = {}) {
+    if (!requestId) throw new Error('requestId is required');
+    return this._request(`/api/uploadposts/post-analytics/${encodeURIComponent(requestId)}/refresh`, {
+      method: 'POST', json: platform ? { platform } : {},
+    });
+  }
+
+  // GET /api/analytics/{profile} (totals of posts published with WePost247; days 7 or 28)
+  profileAnalytics(profile, { days, platforms } = {}) {
+    if (!profile) throw new Error('profile is required');
+    return this._request(`/api/analytics/${encodeURIComponent(profile)}`, {
+      query: { days, platforms: Array.isArray(platforms) ? platforms.join(',') : platforms },
+    });
+  }
+
   // GET /api/uploadposts/webhook
   getWebhook() {
     return this._request('/api/uploadposts/webhook');
@@ -534,7 +556,7 @@ class Multipost {
 }
 
 // Platforms the API posts to (same names as the API's `platform` field).
-const PLATFORMS = Object.freeze(['bluesky', 'mastodon', 'telegram', 'discord', 'devto', 'hashnode', 'wordpress', 'youtube', 'linkedin', 'facebook', 'instagram', 'pinterest', 'slack', 'lemmy', 'listmonk', 'whop', 'nostr', 'threads']);
+const PLATFORMS = Object.freeze(['bluesky', 'mastodon', 'telegram', 'discord', 'devto', 'hashnode', 'wordpress', 'youtube', 'linkedin', 'facebook', 'instagram', 'pinterest', 'slack', 'lemmy', 'listmonk', 'whop', 'nostr', 'threads', 'x']);
 
 // WePost247 / WePost247Error are the public names (0.1.1); Multipost / MultipostError stay for older code.
 module.exports = {

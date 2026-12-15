@@ -5,7 +5,7 @@
 const show = (resource, operation) => ({ show: { resource: [resource], operation: [operation] } });
 
 const PLATFORMS = ['bluesky', 'devto', 'discord', 'facebook', 'hashnode', 'instagram', 'lemmy', 'linkedin', 'listmonk', 'mastodon',
-  'nostr', 'pinterest', 'slack', 'telegram', 'threads', 'whop', 'wordpress', 'youtube'];
+  'nostr', 'pinterest', 'slack', 'telegram', 'threads', 'whop', 'wordpress', 'x', 'youtube'];
 
 function parseJsonParam(value, name) {
   if (value === undefined || value === null || value === '') return undefined;

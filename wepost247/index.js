@@ -397,6 +397,34 @@ class Multipost {
     });
   }
 
+  // GET /api/uploadposts/comments (replies under a post published with WePost247; Bluesky, Mastodon)
+  getComments({ platform, user, requestId, postId, postUrl, commentId, limit, depth } = {}) {
+    if (!platform || !user) throw new Error('platform and user are required');
+    if (!requestId && !postId && !postUrl) throw new Error('requestId, postId or postUrl is required');
+    return this._request('/api/uploadposts/comments', {
+      query: {
+        platform, user, request_id: requestId, post_id: postId, post_url: postUrl, comment_id: commentId, limit, depth,
+      },
+    });
+  }
+
+  // POST /api/uploadposts/comments/create (reply to the post or to one reply in its thread)
+  replyToComment({ platform, user, message, commentId, requestId, postId, postUrl } = {}) {
+    if (!platform || !user || !message) throw new Error('platform, user and message are required');
+    return this._request('/api/uploadposts/comments/create', {
+      method: 'POST',
+      json: {
+        platform, user, message, comment_id: commentId, request_id: requestId, post_id: postId, post_url: postUrl,
+      },
+    });
+  }
+
+  // DELETE /api/uploadposts/comments/delete (only your own replies)
+  deleteComment({ platform, user, commentId } = {}) {
+    if (!platform || !user || !commentId) throw new Error('platform, user and commentId are required');
+    return this._request('/api/uploadposts/comments/delete', { method: 'DELETE', json: { platform, user, comment_id: commentId } });
+  }
+
   // GET /api/uploadposts/webhook
   getWebhook() {
     return this._request('/api/uploadposts/webhook');

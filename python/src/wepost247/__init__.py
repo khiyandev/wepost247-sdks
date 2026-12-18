@@ -563,6 +563,33 @@ class Multipost:
         return self._request("/api/analytics/" + urllib.parse.quote(str(profile), safe=""),
                              query={"days": days, "platforms": platforms})
 
+    # GET /api/uploadposts/comments (replies under a post published with WePost247; Bluesky, Mastodon)
+    def get_comments(self, platform, user, request_id=None, post_id=None, post_url=None, comment_id=None, limit=None, depth=None):
+        if not platform or not user:
+            raise ValueError("platform and user are required")
+        if not (request_id or post_id or post_url):
+            raise ValueError("request_id, post_id or post_url is required")
+        return self._request("/api/uploadposts/comments", query={
+            "platform": platform, "user": user, "request_id": request_id, "post_id": post_id, "post_url": post_url,
+            "comment_id": comment_id, "limit": limit, "depth": depth})
+
+    # POST /api/uploadposts/comments/create (reply to the post or to one reply in its thread)
+    def reply_to_comment(self, platform, user, message, comment_id=None, request_id=None, post_id=None, post_url=None):
+        if not platform or not user or not message:
+            raise ValueError("platform, user and message are required")
+        body = {"platform": platform, "user": user, "message": message}
+        for k, v in (("comment_id", comment_id), ("request_id", request_id), ("post_id", post_id), ("post_url", post_url)):
+            if v:
+                body[k] = v
+        return self._request("/api/uploadposts/comments/create", method="POST", json_body=body)
+
+    # DELETE /api/uploadposts/comments/delete (only your own replies)
+    def delete_comment(self, platform, user, comment_id):
+        if not platform or not user or not comment_id:
+            raise ValueError("platform, user and comment_id are required")
+        return self._request("/api/uploadposts/comments/delete", method="DELETE",
+                             json_body={"platform": platform, "user": user, "comment_id": comment_id})
+
     # GET /api/uploadposts/webhook
     def get_webhook(self):
         return self._request("/api/uploadposts/webhook")
@@ -702,6 +729,6 @@ class Multipost:
 
 
 # Public names of the wepost247 package (the source file is multipost.py).
-__version__ = "0.2.0"
+__version__ = "0.3.0"
 WePost247 = Multipost
 WePost247Error = MultipostError

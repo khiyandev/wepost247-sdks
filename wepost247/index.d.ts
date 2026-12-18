@@ -211,6 +211,12 @@ export class Multipost {
   refreshPostAnalytics(requestId: string, options?: { platform?: string }): Promise<any>;
   /** Totals of posts published with WePost247 in the last 7 or 28 days. */
   profileAnalytics(profile: string, options?: { days?: 7 | 28; platforms?: string | string[] }): Promise<any>;
+  /** Replies under a post published with WePost247 (Bluesky, Mastodon). */
+  getComments(options: { platform: 'bluesky' | 'mastodon'; user: string; requestId?: string; postId?: string; postUrl?: string; commentId?: string; limit?: number; depth?: number }): Promise<any>;
+  /** Reply to the post (requestId/postId/postUrl) or to one reply in its thread (commentId). */
+  replyToComment(options: { platform: 'bluesky' | 'mastodon'; user: string; message: string; commentId?: string; requestId?: string; postId?: string; postUrl?: string }): Promise<any>;
+  /** Delete one of your own replies. */
+  deleteComment(options: { platform: 'bluesky' | 'mastodon'; user: string; commentId: string }): Promise<any>;
   getWebhook(): Promise<any>;
   retryPost(options: StatusOptions): Promise<any>;
   unpublishPost(options: UnpublishOptions): Promise<any>;
